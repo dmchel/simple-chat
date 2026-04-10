@@ -1,8 +1,9 @@
 services:
   chat-server:
     build:
-      context: ./../server
-      dockerfile: Dockerfile
+      context: ./..
+      dockerfile: ./server/Dockerfile
+    image: my-chat-server:test
     container_name: chat-server
     ports:
       - "8081:8081"
@@ -13,8 +14,9 @@ services:
 
   chat-client:
     build:
-      context: ./../client
-      dockerfile: Dockerfile
+      context: ./..
+      dockerfile: ./client/Dockerfile
+    image: my-chat-client:test
     container_name: chat-client
     environment:
       - CHAT_PORT=8081

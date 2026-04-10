@@ -1,16 +1,13 @@
-FROM maven:3.9.14-azulzulu-25 AS build
+FROM maven:3.9-eclipse-temurin-25-alpine AS build
 WORKDIR /app
 
-COPY pom.xml .
-RUN mvn dependency:go-offline
-
-COPY src ./src
+COPY . .
 RUN mvn clean package
 
-FROM azul/zulu-openjdk-alpine:25-jre-latest
+FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 
-COPY --from=build /app/target/*.jar app.jar
-COPY start-chat.sh .
+COPY --from=build /app/client/target/client-*.jar app.jar
+COPY client/start-chat.sh .
 
-ENTRYPOINT []
+CMD echo "Run start-chat.sh to start chatting"

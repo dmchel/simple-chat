@@ -1,0 +1,2 @@
+start.sh - Deploys chat server and client containers and runs client app
+stop.sh - Stops and removes chat containers

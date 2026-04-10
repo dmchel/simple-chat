@@ -40,6 +40,17 @@ class MessageUtilsTest {
         </message>
     """;
 
+    private static final String XXE_MESSAGE = """
+         <?xml version="1.0" encoding="UTF-8"?>
+         <!DOCTYPE foo [ <!ENTITY xxe SYSTEM "file:///etc/passwd"> ]>
+         <message>
+            <header time="2019-12-11 15:33:00"/>
+            <request>
+                <user>admin</user>
+                <text>&xxe</text>
+         </message>
+    """;
+
     @Test
     void fromXmlString_ParseRequestTest() throws XmlException {
         Message result = MessageUtils.fromXmlString(MESSAGE_REQUEST);
@@ -89,5 +100,9 @@ class MessageUtilsTest {
         assertEquals(MESSAGE_RESPONSE, MessageUtils.toXmlString(response));
     }
 
+    @Test
+    void fromXmlString_XXEInjectionTest() {
+        assertThrows(XmlException.class, () -> MessageUtils.fromXmlString(XXE_MESSAGE));
+    }
 
 }
